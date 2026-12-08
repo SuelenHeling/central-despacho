@@ -71,4 +71,24 @@ O sistema utiliza **4 estruturas de dados distintas**, implementadas manualmente
 
 ---
 
-## 4. Gestão de Memória e
+## 4. Gestão de Memória e Decisões de Projeto
+
+### Alocação Única e Reaproveitamento de Nós
+Cada entidade (`Instalacao`, `Chamado` e `Equipe`) é alocada dinamicamente **uma única vez**. Quando um chamado é despachado, o nó é desvinculado da fila da Central e seu ponteiro é atribuído diretamente à equipe (`chamado_atual`). Ao ser concluído ou cancelado, o mesmo ponteiro é encadeado no Histórico. Nenhuma cópia de dados ou realocação (`free`/`malloc`) ocorre durante essas transições.
+
+Ao encerrar o programa (opção `0`), toda a memória alocada na Árvore AVL, na fila de chamados pendentes, na lista de equipes (incluindo eventuais chamados ainda em atendimento) e na lista do histórico é liberada corretamente.
+
+### Decisões de Comportamento
+Onde o enunciado deixou espaço para definição do grupo, foram adotadas as seguintes regras:
+- **Compatibilidade entre Chamado e Equipe:** Chamados do tipo **Fio caído (1)** exigem obrigatoriamente equipes de **Linha Viva (1)** devido ao risco elétrico. Os demais tipos (**Poste danificado**, **Transformador com defeito** e **Falta de energia**) são atendidos por equipes de **Rede (2)**.
+- **Prevenção de Duplicidade:** Não é permitido cadastrar duas instalações com a mesma UC, duas equipes com o mesmo nome, nem abrir um novo chamado para uma UC que já possua chamado pendente ou esteja sem energia em atendimento ativo.
+- **Sincronização de Status da Instalação:** Ao abrir um chamado, o status da instalação passa automaticamente para *Sem energia (`0`)*. Ao concluir ou cancelar o chamado, o status retorna automaticamente para *Com energia (`1`)*.
+- **Falta de Equipe Compatível:** Caso não haja equipe disponível ou compatível no momento do despacho, o chamado permanece na fila e a central informa o operador sem interromper a execução.
+- **Dúvidas levadas ao professor:** Não houve dúvidas pendentes levadas ao professor; as lacunas do enunciado foram resolvidas com as decisões de comportamento acima.
+
+---
+
+## 5. Autor
+
+- **Nome:** Suelen Heling Beduhn
+- **Matrícula:** 22202648
